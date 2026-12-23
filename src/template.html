@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#06080d">
+<title>HALYARD</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="speedlines"></div><div id="vig"></div><div id="flash"></div>
+<div id="hud" class="hide">
+  <div id="tl"><canvas id="map" width="300" height="300"></canvas>
+    <div id="bars"><div class="row"><b id="lvl">1</b><div class="bar hp"><i id="hpL"></i><i id="hp"></i></div></div><div class="bar fo"><i id="fo"></i></div><div id="line"><span class="spool"></span><em id="lineT">LINE READY</em></div></div></div>
+  <div id="obj" class="hide"><small id="objK"></small><p id="objT"></p><div id="objP" class="bar"><i></i></div></div>
+  <div id="boss" class="hide"><h3 id="bossN"></h3><div class="bar"><i id="bossL"></i><i id="bossH"></i><span id="bossM"></span></div><p id="bossT"></p></div>
+  <div id="speed"><b id="spd">0</b><small>km/h</small></div>
+  <div id="ret"></div><div id="marks"></div><div id="ebars"></div><div id="chain" class="hide"><b></b><small>CHAIN</small></div><div id="pops"></div><div id="hint"></div><div id="prompt" class="hide"></div><div id="district"></div><div id="toasts"></div><div id="fps"></div><div id="timer" class="hide"></div>
+</div>
+<div id="touch" class="hide">
+  <div id="lookzone"></div><div id="joyzone"></div><div id="joy"><div id="nub"></div></div>
+  <button class="tb web" data-a="web">LINE<small>HOLD TO SWING</small></button><button class="tb jump" data-a="jump">JUMP</button><button class="tb atk" data-a="attack">ATTACK</button><button class="tb dodge" data-a="dodge">DODGE</button><button class="tb run" data-a="run">RUN</button><button class="tb zip" data-a="zip">ZIP</button><button class="tb act hide" id="tAct" data-a="interact">USE</button><button class="tb burst hide" id="tBurst" data-a="burst">BURST</button>
+  <button id="tPause" aria-label="Pause"><i></i><i></i></button>
+</div>
+<div id="cine"><div class="b t"></div><div class="b d"></div><div id="sub" class="hide"><b></b><p></p></div><div id="card" class="hide"><small></small><h1></h1><p></p></div><button id="skip">SKIP</button></div>
+<div id="fade"></div>
+<div id="screen"></div>
+<div id="rot"><div class="ph"></div><p>Turn your phone sideways to play.</p></div>
+<div id="load"><div class="mark"></div><p>Raising the city</p></div>
+<script>/*JS*/</script>
+</body>
+</html>
