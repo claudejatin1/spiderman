@@ -61,3 +61,6 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;outline:
 @media (prefers-reduced-motion:reduce){#speedlines{display:none}}
 
 .scr #hud,.scr #touch{visibility:hidden!important}
+.bare>*:not(#tPause){display:none!important}
+.dev h2{font-size:clamp(34px,9vh,68px);font-weight:800;line-height:.95;margin-bottom:3vh}.dev .tag{margin:2.6vh 0 0}.pickd{display:flex;flex-wrap:wrap;gap:16px}.pickd button{width:min(270px,40vw);padding:22px 22px 18px;text-align:left;border:2px solid rgba(143,208,255,.4);background:rgba(8,14,28,.8);display:grid;gap:3px;touch-action:manipulation}.pickd button.pri{background:var(--red);border-color:var(--red)}.pickd button:hover,.pickd button:focus-visible{border-color:#fff;outline:0}.pickd svg{width:104px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;margin-bottom:8px}.pickd b{font-size:30px;line-height:1}.pickd span{color:#dbe4f2}
+@media (max-height:480px){.pickd button{padding:12px 16px}.pickd svg{width:74px;margin-bottom:3px}}

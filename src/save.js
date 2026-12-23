@@ -32,6 +32,6 @@ export class Save {
   gain(n) { this.xp += n; const l = Math.min(20, Math.floor(Math.sqrt(this.xp / 120))); G.ui?.pop(`+${n} XP`); if (l > this.level) { this.level = l; G.player.maxHp = 100 + l * 5; G.player.hp = G.player.maxHp; G.ui?.toast('LEVEL UP', `Level ${l + 1}: more health and damage`); G.audio?.sfx('award'); } this.dirty = true; }
   unlock(k) { if (this.abilities[k]) return false; this.abilities[k] = 1; this.dirty = true; return true; }
 }
-export const DEFAULTS = { gfx: 'medium', adaptive: true, sens: 1, invert: false, shake: 1, music: 0.6, sfx: 0.8, diff: 'normal', autorun: true, haptics: true, fps: false };
+export const DEFAULTS = { gfx: 'medium', adaptive: true, sens: 1, invert: false, shake: 1, music: 0.6, sfx: 0.8, diff: 'normal', autorun: true, haptics: true, fps: false, device: null };
 export function loadSettings(touch) { const low = touch && ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 6); return { ...DEFAULTS, gfx: touch ? (low ? 'low' : 'medium') : 'high', ...(read(KO) || {}) }; }
 export const storeSettings = () => write(KO, G.settings);

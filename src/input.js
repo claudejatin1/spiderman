@@ -18,6 +18,8 @@ export class Input {
     for (const t of ['touchmove', 'gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, (e) => { if (!e.target.closest?.('.scroll')) e.preventDefault(); }, { passive: false });
     this.bindTouch();
   }
+  /** Switches between touch buttons and keyboard plus mouse. */
+  setTouch(on) { this.reset(); this.unlock(); this.touch = on; this.tRun = false; document.querySelector('.tb.run').classList.remove('lit'); document.body.classList.toggle('touch', on); }
   lock() { if (this.touch || this.locked) return; try { const p = this.c.requestPointerLock?.(); p?.catch?.(() => { if (!this.canLock) this.canLock = false; }); if (!this.c.requestPointerLock) this.canLock = false; } catch { this.canLock = false; } }
   unlock() { if (this.locked) document.exitPointerLock(); }
   look(x, y) { const s = G.settings.sens * (this.touch ? 1.15 : 1); this.lx += x * s; this.ly += y * s * (G.settings.invert ? -1 : 1); this.lastLook = G.real || 0; }

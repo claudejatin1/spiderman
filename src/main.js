@@ -26,7 +26,7 @@ function boot() {
   G.renderer = r; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.92; r.shadowMap.type = THREE.PCFShadowMap; r.info.autoReset = false;
   const s = G.scene = new THREE.Scene(); G.camera = new THREE.PerspectiveCamera(62, 1, 0.12, 1700);
   G.city = new City(); G.world = G.city.world; s.add(G.city.group); G.env = new Env(s, r); G.env.hour = G.save.hour || 9.2; G.fx = new FX(s, G.city.glow); G.player = new Player(s); G.player.maxHp = 100 + G.save.level * 5; G.player.hp = G.player.maxHp; G.cam = new Cam(G.camera); G.traffic = new Traffic(s); G.peds = new Peds(s); G.ui = new UI();
-  installGameplay(); G.applySettings(); addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200)); resize(); G.toMenu(true);
+  installGameplay(); G.applySettings(); addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200)); resize(); if (G.settings.device) G.input.setTouch(G.settings.device === 'mobile'); G.toMenu(); G.ui.device();
   G.env.update(0.01, V(), V()); r.compile(s, G.camera); requestAnimationFrame((t) => { last = t; loop(t); const l = document.getElementById('load'); l.style.opacity = 0; setTimeout(() => l.remove(), 550); });
 }
 let composer = null, scale = 1, last = 0, acc = 0, frames = 0, bad = 0, good = 0;
