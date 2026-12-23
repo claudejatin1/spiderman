@@ -165,7 +165,7 @@ export class City {
     }
     this.roofs.push({ x: (a0 + a1) / 2, z: (b0 + b1) / 2, w: a1 - a0, d: b1 - b0, y: h, kind });
     if (h > 95 && r() < 0.6) { const cx = (a0 + a1) / 2, cz = (b0 + b1) / 2, s = Math.min(a1 - a0, b1 - b0) * 0.5; if (r() < 0.5) { this.B.geo('prop', PYR, M4(cx, h + s * 0.6, cz, s * 1.5, s * 1.2, s * 1.5), mul(trim, 0.8)); this.world.add(cx - s * 0.4, h, cz - s * 0.4, cx + s * 0.4, h + s * 0.7, cz + s * 0.4); } const sh = s * 1.2 + 14; this.B.geo('prop', CYL5, M4(cx, h + sh / 2, cz, 0.35, sh, 0.35), hex('#9aa3ab')); this.B.geo('lamp', SPH, M4(cx, h + sh, cz, 0.45), [1, 0.2, 0.15]); this.beacons.push([cx, h + sh, cz]); this.world.addPoint(cx, h + sh - 1, cz); }
-    else this.roofJunk(a0, b0, a1, b1, h, kind);
+    else if (kind !== 'R') this.roofJunk(a0, b0, a1, b1, h, kind); // the card-house roof stays clear for its duel
   }
   // ---------- blocks ----------
   blockD(x, z, s) {
@@ -234,7 +234,7 @@ export class City {
     this.B.geo('prop', CYL, M4(x + 28, 0.2, z + 11, 10, 0.12, 10), hex('#7c2f35')); this.arena.theatre = V(x + 28, 0.15, z + 11); this.tree(x + 4, z + 6, 0.8); this.tree(x + s - 4, z + 6, 0.8);
   }
   blockR(x, z, s, i, j) { // the Six Pockets card house: broad roof for a rooftop duel
-    if (j < 4) { this.tower(x + 4, z + 4, x + s - 4, z + s - 4, 46, 0, 'R', { tint: hex('#e7c7a0') }); const g = hex('#2d6b52'); this.B.box('prop', x + 9, 46, z + 9, x + s - 9, 46.12, z + s - 9, { c: g }); this.arena.casino = V(x + 28, 46.12, z + 28); this.world.boxes = this.world.boxes; }
+    if (j < 4) { this.tower(x + 4, z + 4, x + s - 4, z + s - 4, 46, 0, 'R', { tint: hex('#e7c7a0') }); const g = hex('#2d6b52'); this.B.box('prop', x + 9, 46, z + 9, x + s - 9, 46.12, z + s - 9, { c: g }); this.arena.casino = V(x + 28, 46.12, z + 28); }
     else this.blockO(x, z, s);
   }
   blockK(x, z, s) { // lighthouse

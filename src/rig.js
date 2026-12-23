@@ -59,7 +59,7 @@ export class Rig {
     const a = 1 - Math.exp(-k * dt);
     for (const n of ORDER) { const t = P[n]; _q.setFromEuler(t ? _e.set(t[0], t[1] || 0, t[2] || 0) : _e.set(0, 0, 0)); this.bones[n].quaternion.slerp(_q, a); }
     this.dy = damp(this.dy, P.y || 0, k, dt); this.bones.hips.position.y = this.hipY + this.dy;
-    this.flash = Math.max(0, this.flash - dt * 7); this.mat.emissive.copy(this.baseEmissive).addScalar(this.flash * 0.9);
+    this.flash = Math.max(0, this.flash - dt * 7); this.mat.emissive.copy(this.baseEmissive).addScalar(this.flash * 0.32);
   }
   /** Rigid attachment; coordinates are relative to the joint. */
   attach(bone, geo, color, x = 0, y = 0, z = 0, o = {}) {

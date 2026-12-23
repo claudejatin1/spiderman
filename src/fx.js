@@ -82,6 +82,6 @@ export class Rope {
     if (!this.m.visible) return; this.t += dt; if (this.live) this.a.copy(hand); else { this.fade -= dt * 3.2; this.b.y -= dt * 9; if (this.fade <= 0) { this.m.visible = this.head.visible = false; return; } }
     const grow = clamp(this.t / 0.09), wob = Math.exp(-this.t * 7) * 1.1 + (this.live ? 0 : (1 - this.fade) * 1.6), p = this.g.attributes.position, u = this.g.attributes.uv, d = this.b.clone().sub(this.a), L = d.length() * grow, dir = d.clone().normalize(), q = V(), side = V(), view = V(), w1 = V().crossVectors(dir, V(0.3, 1, 0.2)).normalize(), w2 = V().crossVectors(dir, w1);
     for (let i = 0; i < this.n; i++) { const f = i / (this.n - 1), e = Math.sin(f * Math.PI); q.copy(this.a).addScaledVector(dir, L * f).addScaledVector(w1, Math.sin(f * 17 - this.t * 32) * wob * e).addScaledVector(w2, Math.cos(f * 13 - this.t * 27) * wob * e); view.copy(cam).sub(q); const w = clamp(view.length() * 0.0021, 0.022, 0.11); side.crossVectors(dir, view).normalize().multiplyScalar(w); p.setXYZ(i * 2, q.x - side.x, q.y - side.y, q.z - side.z); p.setXYZ(i * 2 + 1, q.x + side.x, q.y + side.y, q.z + side.z); u.setXY(i * 2, 0, f * L); u.setXY(i * 2 + 1, 1, f * L); }
-    p.needsUpdate = u.needsUpdate = true; this.m.material.uniforms.op.value = this.fade; this.head.position.copy(q); this.head.lookAt(q.add(dir));
+    p.needsUpdate = u.needsUpdate = true; this.m.material.uniforms.op.value = this.fade; this.head.position.copy(q); this.head.lookAt(q.add(dir)); this.head.visible = this.head.position.distanceTo(cam) > 3;
   }
 }

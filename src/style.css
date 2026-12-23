@@ -41,7 +41,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;outline:
 @media (max-height:350px){.tb{scale:.88}.burst{bottom:calc(204px + var(--sb))}}
 /* cinematic */
 #cine{position:absolute;inset:0;pointer-events:none;z-index:4}#cine .b{position:absolute;left:0;right:0;height:11.5%;background:#000;transition:transform .5s cubic-bezier(.2,.8,.2,1)}#cine .t{top:0;transform:translateY(-101%)}#cine .d{bottom:0;transform:translateY(101%)}#cine.on .b{transform:none}#cine.on{pointer-events:auto}
-#sub{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(760px,84vw);text-align:center;font-size:23px;text-shadow:0 2px 5px #000,0 0 14px #000}#sub b{color:var(--amb);font-size:17px}.touch #sub{font-size:18px}.touch #cine:not(.on) #sub{bottom:auto;top:23%;width:44vw;font-size:16px}
+#sub{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(760px,84vw);text-align:center;font-size:23px;text-shadow:0 2px 5px #000,0 0 14px #000}#cine:not(.on) #sub{bottom:25%;font-size:20px}#sub b{color:var(--amb);font-size:17px}.touch #sub{font-size:18px}.touch #cine:not(.on) #sub{bottom:auto;top:23%;width:44vw;font-size:16px}
 #card{position:absolute;left:6vw;bottom:19%;animation:cd .6s cubic-bezier(.1,.9,.2,1)}#card h1{font-size:clamp(52px,11vw,142px);line-height:.82;font-weight:800;text-shadow:0 5px 26px rgba(0,0,0,.6)}#card small{font-size:22px;font-weight:700;color:var(--amb)}#card p{font-size:21px;margin-top:10px}@keyframes cd{from{transform:translateX(-60px);opacity:0}}
 #skip{position:absolute;right:calc(24px + var(--sr));bottom:calc(2.5% + var(--sb));background:none;border:1px solid var(--dim);padding:6px 17px;display:none}#cine.on #skip{display:block}
 /* screens */
