@@ -6,6 +6,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#06080d">
 <title>HALYARD</title>
 <meta name="claude:search" content="HALYARD is a playable 3D open-city action game. You swing on cable lines between buildings, climb walls, explore and fight in the fictional city of Saltmere, with keyboard and mouse or touch controls. Black, red and blue menus over a stylized low-poly city with day, night and weather.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="HALYARD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// Lets the browser install the game and play it offline (sw.js). A double-clicked file has no web address, so it skips this.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
 <style>/*CSS*/</style>
 </head>
 <body>

@@ -1,0 +1,17 @@
+{
+  "name": "HALYARD",
+  "short_name": "HALYARD",
+  "description": "Swing on cable lines through an open city, climb its walls and fight its eight bosses.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#06080d",
+  "theme_color": "#06080d",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
